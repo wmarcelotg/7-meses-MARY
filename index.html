@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz 7 Meses, Mi Amor Eterno, Mary</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Georgia', serif;
+      background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+      color: #4a2c2a;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">💖</text></svg>');
+      background-size: 50px 50px;
+      opacity: 0.1;
+      pointer-events: none;
+      animation: floatHearts 20s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes floatHearts {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-100px) rotate(360deg); }
+    }
+
+    header {
+      background: linear-gradient(to bottom, #ff6b9d, #ff8fab);
+      color: white;
+      padding: 30px 15px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+      position: relative;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    nav {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      background: linear-gradient(to right, #ff6b9d, #ff8fab);
+      border: none;
+      padding: 10px 20px;
+      font-size: 1em;
+      border-radius: 25px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(255, 107, 157, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    button::before {
+      content: '💕';
+      position: absolute;
+      left: -30px;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: left 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(to right, #ff4757, #ff6b9d);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 71, 87, 0.5);
+    }
+
+    button:hover::before {
+      left: 10px;
+    }
+
+    section {
+      display: none;
+      padding: 30px 15px;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      animation: fadeInHeart 1s ease-out;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      margin: 20px;
+      box-shadow: 0 8px 25px rgba(255, 107, 157, 0.2);
+    }
+
+    .active {
+      display: block;
+    }
+
+    @keyframes fadeInHeart {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    h2 {
+      color: #ff6b9d;
+      font-size: 1.8em;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.6;
+      margin: 12px 0;
+      font-style: italic;
+    }
+
+    img {
+      max-width: 90%;
+      height: auto;
+      margin: 15px 0;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(255, 107, 157, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+    }
+
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.9em;
+      color: #ff6b9d;
+      font-weight: bold;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 15px;
+      margin: 20px auto;
+      max-width: 600px;
+    }
+
+    #frase {
+      font-size: 1.3em;
+      color: #ff4757;
+      font-weight: bold;
+      animation: glow 2s infinite alternate;
+      margin-bottom: 15px;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #ff6b9d; }
+      to { text-shadow: 0 0 20px #ff4757, 0 0 30px #ff6b9d; }
+    }
+
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #ff6b9d;
+      animation: confetti-fall 3s linear infinite;
+    }
+
+    @keyframes confetti-fall {
+      0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    .heart {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      pointer-events: none;
+      user-select: none;
+      background-image: url('data:image/svg+xml;utf8,<svg fill="%23ff6b9d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+      background-size: contain;
+      background-repeat: no-repeat;
+      animation: heart-float 1s ease forwards;
+      opacity: 0.9;
+      transform-origin: center bottom;
+      z-index: 9999;
+    }
+
+    @keyframes heart-float {
+      0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(-100px) scale(1.5) rotate(360deg); opacity: 0; }
+    }
+
+    #musicModal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      font-size: 1.3em;
+      z-index: 99999;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 2em; }
+      nav { gap: 8px; }
+      button { padding: 8px 15px; font-size: 0.9em; }
+      h2 { font-size: 1.5em; }
+      p { font-size: 1em; }
+      #frase { font-size: 1.2em; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="musicModal">
+    <p>💖 Antes de comenzar, reproduce esta música romántica para acompañar nuestra historia 💖</p>
+    <button onclick="startMusic()">Reproducir Música 🎶</button>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="romantica.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <header>
+    <h1>💖 Feliz 7 Meses, Mi Amor Eterno, Mary 💖</h1>
+    <nav>
+      <button onclick="showSection('inicio')">Inicio</button>
+      <button onclick="showSection('mensaje')">Mensaje del Corazón</button>
+      <button onclick="showSection('sorpresa')">Sorpresa Mágica</button>
+      <button onclick="showSection('creditos')">Susurro</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="active">
+      <h2>Bienvenida, Mi Alma Gemela ❤️</h2>
+      <p>
+        Hoy celebramos 7 meses de un amor que ha crecido como una flor que jamás se marchita.  
+        Nuestro camino ha estado lleno de risas, que detienen el tiempo.  
+        Cada día contigo es una nueva página en esta historia que escribimos con pasión, ternura y locura compartida.
+      </p>
+      <p>
+        Esta página es mi pequeño templo digital para ti, un jardín de rosas eternas que simbolizan la fuerza de lo que sentimos.  
+        Aquí, cada latido se convierte en verso, y cada palabra es una caricia para tu alma. 💕
+      </p>
+      <p style="text-align: center; font-style: italic; font-size: 1.3em; margin-top: 20px;">
+        "Tu sonrisa es mi amanecer favorito, tu voz mi melodía,  
+        y tu amor... mi razón de seguir soñando despierto." 🌅🎶
+      </p>
+    </section>
+
+    <!-- Las demás secciones siguen igual que en tu código original -->
+
+    <section id="mensaje">
+      <h2>💌 Carta de Amor Profunda para Ti</h2>
+      <p>Mary, desde el instante en que tus ojos se cruzaron con los míos, el universo conspiró para unirnos en esta sinfonía de almas. Estos 7 meses han sido un sueño despierto: tus risas como melodías celestiales, tus besos como fuego que enciende mi ser, y tu amor como el oxígeno que me da vida. 
+      Eres mi musa, mi refugio en las tormentas, la luz que disipa mis sombras más oscuras. Cada noche sueño contigo, y cada amanecer te extraño hasta que te tengo de nuevo.</p>
+      <p>Te amo con una intensidad que las palabras apenas rozan: un amor voraz, apasionado, que crece como las olas del mar besando la orilla. Prometo ser tu eterno compañero, tu amante fiel, y el guardián de tus sueños. Juntos, escribiremos capítulos de pasión infinita. Mi corazón es tuyo, para siempre. 💖</p>
+      <p style="text-align: center; font-style: italic; font-size: 1.2em; margin-top: 20px;">
+        "Si pudiera darte una cosa en la vida, te daría la capacidad de verte a través de mis ojos... solo así entenderías cuánto te amo." 💖
+      </p>
+      <p style="font-size: 1.5em; color: #ff4757;">"En tus brazos, encuentro el paraíso que siempre busqué." – Tu amor eterno</p>
+    </section>
+
+    <section id="sorpresa">
+      <h2>🌟 Sorpresa que Sale del Alma para Ti</h2>
+      <p id="frase">Presiona el botón y deja que mi amor te envuelva en una lluvia de emociones...</p>
+      <p style="text-align: center; font-style: italic; font-size: 1.2em; margin-bottom: 15px;">
+        "Prepárate, porque lo que sientes ahora es apenas el comienzo de todo lo que quiero darte." ✨
+      </p>
+      <button onclick="mostrarFrase()">Revela Mi Amor Oculto 💖</button>
+      <div id="confetti" class="confetti" style="display: none;"></div>
+    </section>
+
+    <section id="creditos">
+      <h2>💬 Susurros Finales de Mi Corazón</h2>
+      <p>Esta creación nació de las profundidades de mi amor por ti, Mary. Cada píxel, cada palabra, es un testimonio de cómo has transformado mi vida en un cuento de hadas real.</p>
+      <p>Gracias por estos 7 meses de éxtasis compartido. El futuro nos espera con brazos abiertos, lleno de aventuras románticas y besos interminables. Eres mi todo, mi siempre.</p>
+      <p>Gracias por mostrarme que el amor auténtico no se descubre, sino que se teje con delicadeza, respeto y la magia de nuestras locuras compartidas, día tras día.</p>
+      <p style="text-align: center; font-style: italic; font-size: 1.2em; margin-top: 20px;">
+        "Gracias por enseñarme que el amor verdadero no se encuentra, se construye, día a día, con ternura, respeto y locura compartida." 💞
+      </p>
+      <p style="font-size: 1.3em; color: #ff4757;">Te amo más que a las estrellas en el cielo. 🌟</p>
+    </section>
+  </main>
+
+  <div class="footer">
+    &copy; 2025 | Dedicado a Mary, la reina de mi corazón eterno 💗 | "Nuestro amor es infinito"
+  </div>
+
+  <script>
+    function startMusic() {
+      const audio = document.getElementById("bgMusic");
+      audio.play().then(() => {
+        document.getElementById("musicModal").style.display = "none";
+      }).catch(() => {
+        alert("No se pudo reproducir la música. Intenta hacer clic nuevamente.");
+      });
+    }
+
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function mostrarFrase() {
+      const frases = [
+        "Eres el latido que acelera mi pulso, la llama que enciende mi pasión eterna 💖",
+        "En cada rincón de mi alma, tu nombre se escribe con fuego y ternura infinita 💫",
+        "Tu amor es el elixir que me hace inmortal, mi diosa, mi todo 🎁",
+        "Junto a ti, el mundo se tiñe de rosas y promesas de besos sin fin ❤️",
+        "Eres mi destino, mi pasión desbordante, y el sueño del que nunca quiero despertar 🌅",
+        "Tus ojos son el universo donde me pierdo y donde siempre quiero habitar 🌌",
+        "Cada beso tuyo es una eternidad que deseo repetir sin fin 💋",
+        "Mi vida cobra sentido cuando escucho tu voz, es mi melodía favorita 🎶",
+        "Si pudiera detener el tiempo, lo haría en el instante en que me miras 😍",
+        "Tu risa es la sinfonía que alegra hasta mis días más grises 🌈",
+        "Eres la inspiración de mis suspiros y el motivo de mis mejores pensamientos ✨",
+        "Amarte es el milagro que convierte mis días comunes en pura magia 🌟",
+        "Mi amor por ti es tan grande que las estrellas parecen pequeñas a su lado 🌠",
+        "Eres el poema más bello que jamás pude escribir, el que vive en mi alma 📝",
+        "Mi corazón late tu nombre incluso en silencio, eres mi todo 💓"
+      ];
+      document.getElementById("frase").textContent = frases[Math.floor(Math.random() * frases.length)];
+
+      const confettiDiv = document.getElementById("confetti");
+      confettiDiv.style.display = "block";
+      createConfetti();
+      setTimeout(() => { confettiDiv.style.display = "none"; }, 3000);
+    }
+
+    function createConfetti() {
+      const confettiDiv = document.getElementById("confetti");
+      for (let i = 0; i < 40; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = `hsl(${Math.random() * 60 + 300}, 100%, 60%)`;
+        piece.style.animationDelay = Math.random() * 3 + "s";
+        piece.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        confettiDiv.appendChild(piece);
+        setTimeout(() => piece.remove(), 5000);
+      }
+    }
+
+    function createHeart(x, y) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = (x - 15) + 'px';
+      heart.style.top = (y - 30) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 1000);
+    }
+
+    document.addEventListener('click', e => createHeart(e.clientX, e.clientY));
+    document.addEventListener('touchstart', e => {
+      const touch = e.touches[0];
+      createHeart(touch.clientX, touch.clientY);
+    });
+  </script>
+
+</body>
+</html>
